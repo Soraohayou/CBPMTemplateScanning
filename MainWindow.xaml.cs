@@ -1,16 +1,12 @@
-﻿using System.Collections.Generic;
-using System.Runtime.InteropServices;
+﻿using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
-using CBPMTemplateScanning.Views;
 
 namespace CBPMTemplateScanning;
 
 public partial class MainWindow
 {
-    // 页面实例缓存：切换回来时保留各页面状态
-    private readonly Dictionary<string, UserControl> _pages = new();
 
     public MainWindow()
     {
@@ -22,45 +18,18 @@ public partial class MainWindow
     {
         if (sender is RadioButton { Tag: string key })
         {
-            ShowPage(key);
+            HeaderTitleText.Text = key switch
+            {
+                "Home" => "检测首页",
+                "TemplateManage" => "模板管理",
+                "DataView" => "数据查看",
+                "ReportExport" => "报告导出",
+                "Settings" => "系统设置",
+                "LogManage" => "日志管理",
+                _ => "检测首页"
+            };
         }
     }
-
-    private void ShowPage(string key)
-    {
-        if (!_pages.TryGetValue(key, out var page))
-        {
-            page = CreatePage(key);
-            _pages[key] = page;
-        }
-
-        PageHost.Content = page;
-        HeaderTitleText.Text = GetTitle(key);
-    }
-
-    private static UserControl CreatePage(string key) => key switch
-    {
-        "Home" => new HomePage(),
-        "TemplateManage" => new TemplateManagePage(),
-        "TemplateInspect" => new TemplateInspectPage(),
-        "DataView" => new DataViewPage(),
-        "ReportExport" => new ReportExportPage(),
-        "Settings" => new SettingsPage(),
-        "LogManage" => new LogManagePage(),
-        _ => new HomePage()
-    };
-
-    private static string GetTitle(string key) => key switch
-    {
-        "Home" => "检测首页",
-        "TemplateManage" => "模板管理",
-        "TemplateInspect" => "模板检测",
-        "DataView" => "数据查看",
-        "ReportExport" => "报告导出",
-        "Settings" => "系统设置",
-        "LogManage" => "日志管理",
-        _ => "检测首页"
-    };
 
     private void OnMinimizeClick(object sender, RoutedEventArgs e)
     {
