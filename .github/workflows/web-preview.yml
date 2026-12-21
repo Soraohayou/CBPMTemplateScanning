@@ -1,0 +1,95 @@
+name: Web Preview
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'MainWindow.xaml'
+      - 'MainWindow.xaml.cs'
+      - '.github/workflows/web-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      # OpenSilver WebAssembly projects require the wasm-tools workload.
+      # Install it before creating the template because template creation
+      # automatically restores the generated projects.
+      - name: Install WebAssembly workload
+        run: dotnet workload install wasm-tools
+
+      - name: Install OpenSilver templates
+        run: dotnet new install OpenSilver.Templates
+
+      - name: Generate browser preview project
+        run: |
+          mkdir -p preview-src
+          cd preview-src
+          dotnet new opensilverapp -n CBPMTemplateScanning --templateKind wpf --theme wpf
+
+      - name: Apply current WPF window to preview project
+        run: |
+          cp MainWindow.xaml preview-src/CBPMTemplateScanning/MainWindow.xaml
+          cp MainWindow.xaml.cs preview-src/CBPMTemplateScanning/MainWindow.xaml.cs
+
+      # The generated OpenSilver template has its own startup page.
+      # Point the browser app at the WPF window copied above.
+      - name: Set preview startup window
+        run: |
+          echo "Before:"
+          grep -n 'StartupUri' preview-src/CBPMTemplateScanning/App.xaml || true
+          sed -i -E 's/StartupUri="[^"]+"/StartupUri="MainWindow.xaml"/' preview-src/CBPMTemplateScanning/App.xaml
+          echo "After:"
+          grep -n 'StartupUri' preview-src/CBPMTemplateScanning/App.xaml
+
+      - name: Publish WebAssembly application
+        run: |
+          dotnet publish preview-src/CBPMTemplateScanning.Browser/CBPMTemplateScanning.Browser.csproj \
+            --configuration Release \
+            --output ./publish \
+            -p:BaseHref="/${{ github.event.repository.name }}/"
+
+      # OpenSilver's generated index.html retains the root base href.
+      # GitHub Pages project sites require the repository-name prefix.
+      - name: Fix GitHub Pages base path
+        run: |
+          sed -i "s#<base href=\"/\" />#<base href=\"/${{ github.event.repository.name }}/\" />#" ./publish/wwwroot/index.html
+          grep -n '<base href=' ./publish/wwwroot/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./publish/wwwroot
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
