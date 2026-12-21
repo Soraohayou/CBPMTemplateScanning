@@ -51,6 +51,16 @@ jobs:
           cp MainWindow.xaml preview-src/CBPMTemplateScanning/MainWindow.xaml
           cp MainWindow.xaml.cs preview-src/CBPMTemplateScanning/MainWindow.xaml.cs
 
+      # The generated OpenSilver template has its own startup page.
+      # Point the browser app at the WPF window copied above.
+      - name: Set preview startup window
+        run: |
+          echo "Before:"
+          grep -n 'StartupUri' preview-src/CBPMTemplateScanning/App.xaml || true
+          sed -i -E 's/StartupUri="[^"]+"/StartupUri="MainWindow.xaml"/' preview-src/CBPMTemplateScanning/App.xaml
+          echo "After:"
+          grep -n 'StartupUri' preview-src/CBPMTemplateScanning/App.xaml
+
       - name: Publish WebAssembly application
         run: |
           dotnet publish preview-src/CBPMTemplateScanning.Browser/CBPMTemplateScanning.Browser.csproj \
