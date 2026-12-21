@@ -31,6 +31,12 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
+      # OpenSilver WebAssembly projects require the wasm-tools workload.
+      # Install it before creating the template because template creation
+      # automatically restores the generated projects.
+      - name: Install WebAssembly workload
+        run: dotnet workload install wasm-tools
+
       - name: Install OpenSilver templates
         run: dotnet new install OpenSilver.Templates
 
