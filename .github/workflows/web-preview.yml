@@ -58,6 +58,13 @@ jobs:
             --output ./publish \
             -p:BaseHref="/${{ github.event.repository.name }}/"
 
+      # OpenSilver's generated index.html retains the root base href.
+      # GitHub Pages project sites require the repository-name prefix.
+      - name: Fix GitHub Pages base path
+        run: |
+          sed -i "s#<base href=\"/\" />#<base href=\"/${{ github.event.repository.name }}/\" />#" ./publish/wwwroot/index.html
+          grep -n '<base href=' ./publish/wwwroot/index.html
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
