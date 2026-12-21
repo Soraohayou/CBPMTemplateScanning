@@ -4,6 +4,41 @@
              xmlns:local="clr-namespace:CBPMTemplateScanning"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- 全局配色 -->
+        <SolidColorBrush x:Key="NavyBrush" Color="#123C70"/>
+        <SolidColorBrush x:Key="BlueBrush" Color="#0878E8"/>
+        <SolidColorBrush x:Key="TextBrush" Color="#24364B"/>
+        <SolidColorBrush x:Key="MutedTextBrush" Color="#6B7F94"/>
+        <SolidColorBrush x:Key="PageBackgroundBrush" Color="#F4F7FB"/>
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#E1E8F0"/>
+
+        <!-- 页面通用样式 -->
+        <Style x:Key="PageRootStyle" TargetType="Grid">
+            <Setter Property="Margin" Value="24"/>
+        </Style>
+        <Style x:Key="PageTitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+        </Style>
+        <Style x:Key="PageSubtitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
+            <Setter Property="Margin" Value="0,6,0,0"/>
+        </Style>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+        <Style x:Key="PlaceholderTextStyle" TargetType="TextBlock">
+            <Setter Property="Text" Value="界面框架已就绪，内容待补充"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedTextBrush}"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
     </Application.Resources>
 </Application>

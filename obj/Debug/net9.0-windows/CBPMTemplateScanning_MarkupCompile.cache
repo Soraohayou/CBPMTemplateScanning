@@ -10,11 +10,11 @@ none
 false
 TRACE;DEBUG;NET;NET9_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NET9_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\admin\Desktop\中钞\CBPMTemplateScanning\CBPMTemplateScanning\App.xaml
-11407045341
+852907914
 
-41937439040
+131274307027
 200307693662
-MainWindow.xaml;
+MainWindow.xaml;Views\DataViewPage.xaml;Views\HomePage.xaml;Views\LogManagePage.xaml;Views\ReportExportPage.xaml;Views\SettingsPage.xaml;Views\TemplateInspectPage.xaml;Views\TemplateManagePage.xaml;
 
 False
 
