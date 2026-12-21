@@ -70,21 +70,71 @@
             </Grid>
         </Border>
 
-        <Border Grid.Row="1" Grid.Column="1" Background="White" BorderBrush="#DCE5F0" BorderThickness="0,0,0,1">
+        <!-- 顶部工具栏：保持原始视觉样式 -->
+        <Border Grid.Row="1" Grid.Column="1" Background="#FFFFFF" BorderBrush="#DCE5F0" BorderThickness="0,0,0,1">
             <Grid Margin="12,0">
-                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="手动检测" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="模板检测" Click="ToolAction_Click"/>
+                    <Border Background="#1680EB" CornerRadius="9" Padding="17,10" Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="♧" FontSize="22" Foreground="White" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock Text="手动检测" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="#F0F5FB" CornerRadius="9" Padding="17,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="▦" FontSize="22" Foreground="#1769C2" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock Text="模板检测" FontSize="16" Foreground="#263D57" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="新建模板" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="打开模板" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="导入图像" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="保存模板" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="开始检测" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="停止" Click="ToolAction_Click"/>
-                    <Button Style="{StaticResource ToolButtonStyle}" Content="复位" Click="ToolAction_Click"/>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="▤" FontSize="27" Foreground="#1269C8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="新建模板" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="♧" FontSize="27" Foreground="#1269C8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="打开模板" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="◈" FontSize="27" Foreground="#1269C8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="导入图像" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="▣" FontSize="27" Foreground="#1269C8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="保存模板" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Width="1" Height="52" Background="#DCE5F0" Margin="7,0"/>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="▶" FontSize="27" Foreground="#0878D8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="开始检测" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="■" FontSize="27" Foreground="#AAB5C2" HorizontalAlignment="Center"/>
+                            <TextBlock Text="停止" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource ToolItemStyle}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="↻" FontSize="29" Foreground="#1269C8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="复位" FontSize="14" Foreground="#26364A" Margin="0,3,0,0"/>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
             </Grid>
         </Border>
