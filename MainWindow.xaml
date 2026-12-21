@@ -1,0 +1,17 @@
+﻿<Window x:Class="CBPMTemplateScanning.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CBPM 模板扫描 Demo" Height="240" Width="420"
+        WindowStartupLocation="CenterScreen">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+        <TextBlock x:Name="StatusText"
+                   Text="还没点过按钮"
+                   FontSize="20"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,16" />
+        <Button Content="点我一下"
+                Width="140"
+                Height="38"
+                Click="OnButtonClick" />
+    </StackPanel>
+</Window>
