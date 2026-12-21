@@ -23,6 +23,13 @@
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Foreground" Value="#263D57"/>
         </Style>
+        <Style x:Key="ToolItemStyle" TargetType="Border">
+            <Setter Property="MinWidth" Value="76"/>
+            <Setter Property="Padding" Value="8,5"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
     </Window.Resources>
     <Grid>
         <Grid.RowDefinitions>
@@ -142,12 +149,253 @@
         <Border Grid.Row="2" Grid.Column="1" Background="#F4F7FB" Padding="24">
             <Grid>
                 <Grid x:Name="PageHome" Visibility="Visible">
-                    <Border Background="White" BorderBrush="#E1E8F0" BorderThickness="1" CornerRadius="8">
-                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
-                            <TextBlock Text="检测首页" FontSize="28" FontWeight="Bold" Foreground="#26364A" HorizontalAlignment="Center"/>
-                            <TextBlock Text="厚薄检测系统工作台" FontSize="15" Foreground="#7890AA" Margin="0,12,0,0" HorizontalAlignment="Center"/>
-                        </StackPanel>
-                    </Border>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- 页面标题 -->
+                            <Grid Grid.Row="0" Margin="2,0,2,18">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="检测首页" FontSize="26" FontWeight="Bold" Foreground="#20344D"/>
+                                    <TextBlock Text="检测系统运行概况与任务统计" FontSize="13" Foreground="#8293A8" Margin="0,6,0,0"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Background="#EAF3FF" CornerRadius="8" Padding="14,8" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="#20A36B" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="系统运行正常" Foreground="#247B59" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- 系统状态卡片 -->
+                            <Grid Grid.Row="1" Margin="0,0,0,16">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="设备连接状态" FontSize="13" Foreground="#7B8CA1"/>
+                                            <TextBlock Text="已连接" FontSize="22" FontWeight="Bold" Foreground="#20966A" Margin="0,9,0,3"/>
+                                            <TextBlock Text="设备通讯正常" FontSize="11" Foreground="#9AA8B8"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="9" Background="#E8F7F0" VerticalAlignment="Top">
+                                            <TextBlock Text="⌁" FontSize="23" Foreground="#20966A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="2" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="检测服务状态" FontSize="13" Foreground="#7B8CA1"/>
+                                            <TextBlock Text="运行中" FontSize="22" FontWeight="Bold" Foreground="#20966A" Margin="0,9,0,3"/>
+                                            <TextBlock Text="服务状态良好" FontSize="11" Foreground="#9AA8B8"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="9" Background="#E8F7F0" VerticalAlignment="Top">
+                                            <TextBlock Text="◉" FontSize="20" Foreground="#20966A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="4" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="当前使用模板" FontSize="13" Foreground="#7B8CA1"/>
+                                            <TextBlock Text="标准检测模板" FontSize="19" FontWeight="Bold" Foreground="#263F5D" Margin="0,11,0,5"/>
+                                            <TextBlock Text="当前默认模板" FontSize="11" Foreground="#9AA8B8"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="9" Background="#EAF3FF" VerticalAlignment="Top">
+                                            <TextBlock Text="▤" FontSize="20" Foreground="#2877C7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Border Grid.Column="6" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="15">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                        <StackPanel>
+                                            <TextBlock Text="今日检测次数" FontSize="13" Foreground="#7B8CA1"/>
+                                            <TextBlock Text="128" FontSize="25" FontWeight="Bold" Foreground="#263F5D" Margin="0,7,0,2"/>
+                                            <TextBlock Text="次" FontSize="11" Foreground="#9AA8B8"/>
+                                        </StackPanel>
+                                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="9" Background="#FFF4E8" VerticalAlignment="Top">
+                                            <TextBlock Text="▥" FontSize="20" Foreground="#D58A36" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+
+                            <!-- 今日检测统计 -->
+                            <Grid Grid.Row="2" Margin="0,0,0,16">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <TextBlock Text="今日检测统计" FontSize="17" FontWeight="SemiBold" Foreground="#263B54" Margin="2,0,0,11"/>
+                                <Grid Grid.Row="1">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="17,14">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="8" Height="8" Fill="#20A36B" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock Text="合格数量" FontSize="13" Foreground="#788BA1"/>
+                                            </StackPanel>
+                                            <TextBlock Text="116" FontSize="30" FontWeight="Bold" Foreground="#20966A" Margin="0,8,0,0"/>
+                                            <TextBlock Text="今日合格检测" FontSize="11" Foreground="#9AA8B8" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="2" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="17,14">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Ellipse Width="8" Height="8" Fill="#E16A63" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock Text="不合格数量" FontSize="13" Foreground="#788BA1"/>
+                                            </StackPanel>
+                                            <TextBlock Text="12" FontSize="30" FontWeight="Bold" Foreground="#D96860" Margin="0,8,0,0"/>
+                                            <TextBlock Text="今日不合格检测" FontSize="11" Foreground="#9AA8B8" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="4" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="17,14">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <TextBlock Text="合格率" FontSize="13" Foreground="#788BA1"/>
+                                                <TextBlock Text="90.6%" FontSize="30" FontWeight="Bold" Foreground="#2877C7" Margin="0,8,0,0"/>
+                                                <TextBlock Text="今日检测合格比例" FontSize="11" Foreground="#9AA8B8" Margin="0,2,0,0"/>
+                                            </StackPanel>
+                                            <Grid Grid.Column="1" Width="58" Height="58" VerticalAlignment="Center">
+                                                <Ellipse Stroke="#E8EEF5" StrokeThickness="6"/>
+                                                <Ellipse Stroke="#3989D6" StrokeThickness="6" StrokeDashArray="28 4" RenderTransformOrigin="0.5,0.5">
+                                                    <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
+                                                </Ellipse>
+                                                <TextBlock Text="91%" FontSize="11" FontWeight="SemiBold" Foreground="#2877C7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Grid>
+                                    </Border>
+                                </Grid>
+                            </Grid>
+
+                            <!-- 最近记录与系统提醒 -->
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.8*"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="17">
+                                    <Grid>
+                                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="12"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                        <Grid>
+                                            <TextBlock Text="最近检测记录" FontSize="16" FontWeight="SemiBold" Foreground="#263B54"/>
+                                            <TextBlock Text="最近 5 条" HorizontalAlignment="Right" FontSize="11" Foreground="#91A0B1" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Grid Grid.Row="2" Background="#F3F6FA" Height="34">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="检测编号" FontSize="11" FontWeight="SemiBold" Foreground="#73859A" VerticalAlignment="Center" Margin="10,0"/>
+                                            <TextBlock Grid.Column="1" Text="检测时间" FontSize="11" FontWeight="SemiBold" Foreground="#73859A" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="2" Text="使用模板" FontSize="11" FontWeight="SemiBold" Foreground="#73859A" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="3" Text="检测结果" FontSize="11" FontWeight="SemiBold" Foreground="#73859A" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <StackPanel Grid.Row="3">
+                                            <Grid Height="39">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="CHK-20261221-001" FontSize="10" Foreground="#52677F" VerticalAlignment="Center" Margin="10,0"/>
+                                                <TextBlock Grid.Column="1" Text="09:42:18" FontSize="10" Foreground="#71839A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="标准检测模板" FontSize="10" Foreground="#52677F" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="#E8F7F0" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="合格" FontSize="10" Foreground="#20966A"/></Border>
+                                            </Grid>
+                                            <Border Height="1" Background="#EEF2F6"/>
+                                            <Grid Height="39">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="CHK-20261221-002" FontSize="10" Foreground="#52677F" VerticalAlignment="Center" Margin="10,0"/>
+                                                <TextBlock Grid.Column="1" Text="09:36:05" FontSize="10" Foreground="#71839A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="标准检测模板" FontSize="10" Foreground="#52677F" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="#FCEDEC" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="不合格" FontSize="10" Foreground="#D96860"/></Border>
+                                            </Grid>
+                                            <Border Height="1" Background="#EEF2F6"/>
+                                            <Grid Height="39">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="CHK-20261221-003" FontSize="10" Foreground="#52677F" VerticalAlignment="Center" Margin="10,0"/>
+                                                <TextBlock Grid.Column="1" Text="09:21:47" FontSize="10" Foreground="#71839A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="精密检测模板" FontSize="10" Foreground="#52677F" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="#E8F7F0" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="合格" FontSize="10" Foreground="#20966A"/></Border>
+                                            </Grid>
+                                            <Border Height="1" Background="#EEF2F6"/>
+                                            <Grid Height="39">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="CHK-20261221-004" FontSize="10" Foreground="#52677F" VerticalAlignment="Center" Margin="10,0"/>
+                                                <TextBlock Grid.Column="1" Text="09:08:32" FontSize="10" Foreground="#71839A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="标准检测模板" FontSize="10" Foreground="#52677F" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="#E8F7F0" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="合格" FontSize="10" Foreground="#20966A"/></Border>
+                                            </Grid>
+                                            <Border Height="1" Background="#EEF2F6"/>
+                                            <Grid Height="39">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="1.2*"/><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="0.8*"/></Grid.ColumnDefinitions>
+                                                <TextBlock Text="CHK-20261221-005" FontSize="10" Foreground="#52677F" VerticalAlignment="Center" Margin="10,0"/>
+                                                <TextBlock Grid.Column="1" Text="08:56:14" FontSize="10" Foreground="#71839A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="精密检测模板" FontSize="10" Foreground="#52677F" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="3" Background="#E8F7F0" CornerRadius="4" Padding="8,3" HorizontalAlignment="Left" VerticalAlignment="Center"><TextBlock Text="合格" FontSize="10" Foreground="#20966A"/></Border>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <Border Grid.Column="2" Background="White" BorderBrush="#E3EAF2" BorderThickness="1" CornerRadius="9" Padding="17">
+                                    <StackPanel>
+                                        <TextBlock Text="系统提醒" FontSize="16" FontWeight="SemiBold" Foreground="#263B54" Margin="0,0,0,14"/>
+                                        <Border Background="#F0FAF5" CornerRadius="7" Padding="11" Margin="0,0,0,9">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="7" Height="7" Fill="#20A36B" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <TextBlock Text="设备连接正常" FontSize="12" FontWeight="SemiBold" Foreground="#287B5B"/>
+                                                </StackPanel>
+                                                <TextBlock Text="检测设备通讯状态正常" FontSize="10" Foreground="#789487" Margin="14,5,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Background="#F0FAF5" CornerRadius="7" Padding="11" Margin="0,0,0,9">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="7" Height="7" Fill="#20A36B" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <TextBlock Text="检测服务运行正常" FontSize="12" FontWeight="SemiBold" Foreground="#287B5B"/>
+                                                </StackPanel>
+                                                <TextBlock Text="检测服务已准备就绪" FontSize="10" Foreground="#789487" Margin="14,5,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Background="#F0FAF5" CornerRadius="7" Padding="11">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Ellipse Width="7" Height="7" Fill="#20A36B" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                                    <TextBlock Text="模板库状态正常" FontSize="12" FontWeight="SemiBold" Foreground="#287B5B"/>
+                                                </StackPanel>
+                                                <TextBlock Text="模板文件可正常访问" FontSize="10" Foreground="#789487" Margin="14,5,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                        <TextBlock Text="以上内容为界面展示示例" FontSize="10" Foreground="#A2AFBD" Margin="0,15,0,0" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </ScrollViewer>
                 </Grid>
                 <Grid x:Name="PageTemplate" Visibility="Collapsed">
                     <StackPanel>
