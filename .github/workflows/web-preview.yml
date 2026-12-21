@@ -1,0 +1,73 @@
+name: Web Preview
+
+on:
+  push:
+    branches:
+      - master
+      - feature/web-preview
+    paths:
+      - 'MainWindow.xaml'
+      - 'MainWindow.xaml.cs'
+      - '.github/workflows/web-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 11
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Install OpenSilver templates
+        run: dotnet new install OpenSilver.Templates
+
+      - name: Generate browser preview project
+        run: |
+          mkdir -p preview-src
+          cd preview-src
+          dotnet new opensilverapp -n CBPMTemplateScanning --templateKind wpf --theme wpf
+
+      - name: Apply current WPF window to preview project
+        run: |
+          cp MainWindow.xaml preview-src/CBPMTemplateScanning/MainWindow.xaml
+          cp MainWindow.xaml.cs preview-src/CBPMTemplateScanning/MainWindow.xaml.cs
+
+      - name: Publish WebAssembly application
+        run: |
+          dotnet publish preview-src/CBPMTemplateScanning.Browser/CBPMTemplateScanning.Browser.csproj \
+            --configuration Release \
+            --output ./publish \
+            -p:BaseHref="/${{ github.event.repository.name }}/"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./publish
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
